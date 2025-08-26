@@ -22,6 +22,7 @@ class AuthController extends Controller
             'name'     => 'required|string',
             'email'    => 'required|email|unique:users',
             'password' => 'required|min:8',
+            'phone' => 'required',
             'role_id'  => 'required|in:2,3',
         ])->validate();
 
@@ -30,6 +31,7 @@ class AuthController extends Controller
         $user = User::create([
             'name'     => $validated['name'],
             'email'    => $validated['email'],
+            'phone' => $validated['phone'],
             'password' => Hash::make($validated['password']),
             'role_id'  => $validated['role_id'],
         ]);

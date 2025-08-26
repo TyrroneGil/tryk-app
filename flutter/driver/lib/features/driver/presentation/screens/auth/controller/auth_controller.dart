@@ -45,12 +45,13 @@ class AuthController extends ChangeNotifier {
     _setLoading(true);
     final name = nameController.text.trim();
     final email = emailController.text.trim();
+    final phone = phoneController.text.trim();
     final password = passwordController.text.trim();
 
     try {
       final response = _isLogin
           ? await authService.login(email, password)
-          : await authService.register(name, email, password);
+          : await authService.register(name, email, password, phone);
 
       if (response.success &&
           response.token != null &&

@@ -41,6 +41,7 @@ class AuthService {
     String name,
     String email,
     String password,
+    String phone,
   ) async {
     try {
       final res = await client.post(
@@ -50,6 +51,7 @@ class AuthService {
           'name': name,
           'email': email,
           'password': password,
+          'phone': phone,
           'role_id': 3,
         }),
       );
